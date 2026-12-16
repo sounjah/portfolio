@@ -29,7 +29,7 @@ export default config({
   singletons: {
     etusivu: singleton({
       label: 'Etusivu',
-      path: 'src/content/etusivu.mdoc',
+      path: 'src/content/etusivu',
       format: { contentField: 'introBody' },
       schema: {
         heroImage: fields.image({

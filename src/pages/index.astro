@@ -5,21 +5,20 @@ import BaseLayout from '../layouts/BaseLayout.astro'
 import SiteHeader from '../components/SiteHeader.astro'
 import SiteFooter from '../components/SiteFooter.astro'
 import { getCollection } from 'astro:content'
-import mdocRaw from '../content/etusivu.mdoc?raw'
+import yamlRaw from '../content/etusivu/index.yaml?raw'
+import introBodyRawImport from '../content/etusivu/introBody.mdoc?raw'
 
 const projektitRaw = await getCollection('projektit')
 
-// Parsitaan frontmatter yksinkertaisella regexillä
-const fmMatch = mdocRaw.match(/^---\n([\s\S]*?)\n---/)
-const fmRaw = fmMatch?.[1] ?? ''
-const parseFm = (key: string) => fmRaw.match(new RegExp(`^${key}:\\s*(.+)$`, 'm'))?.[1]?.trim() ?? ''
+// Parsitaan YAML-tiedostosta kentät
+const parseFm = (key: string) => yamlRaw.match(new RegExp(`^${key}:\\s*(.+)$`, 'm'))?.[1]?.trim() ?? ''
 const parseList = (key: string) => {
-  const m = fmRaw.match(new RegExp(`${key}:\\n((?:  - .+\\n?)*)`, 'm'))
+  const m = yamlRaw.match(new RegExp(`${key}:\\n((?:  - .+\\n?)*)`, 'm'))
   return m ? m[1].trim().split('\n').map(r => r.replace(/^\s*- /, '').trim()) : []
 }
 
-// Sisältö (markdoc-teksti) on frontmatterin jälkeen
-const introBodyRaw = mdocRaw.replace(/^---\n[\s\S]*?\n---\n*/, '').trim()
+// Sisältö tulee erillisestä introBody.mdoc-tiedostosta
+const introBodyRaw = introBodyRawImport.trim()
 
 const jarjestys: string[] = parseList('projektiJarjestys')
 const jarjestetyt = jarjestys
